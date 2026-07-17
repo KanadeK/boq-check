@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 私密安全与隐私漏洞报告
+    url: https://github.com/KanadeK/boq-check/security/advisories/new
+    about: 数据泄露、代码执行、依赖供应链或高影响拒绝服务问题请勿公开提交。

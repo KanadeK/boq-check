@@ -1,0 +1,102 @@
+name: 检查规则建议
+description: 提议一条可解释、可测试且避免虚假合规结论的新规则
+title: '[Rule] '
+labels:
+  - rule-proposal
+body:
+  - type: markdown
+    attributes:
+      value: |
+        新规则应服务于交付前辅助复核，而不是标准认证、正式合规审查或价格合理性结论。请仅使用完全虚构样例；标准引用只提供名称、编号和官方公开链接，不复制正文。唯一规则 ID 由维护者在评审中分配。
+
+  - type: input
+    id: name
+    attributes:
+      label: 建议规则名称
+      description: 使用非技术人员能够理解的简短中文名称。
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: 要解决的复核问题
+      description: 说明该问题如何影响交付前检查，以及现有规则为何不能覆盖。
+    validations:
+      required: true
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: 建议默认等级
+      options:
+        - 错误
+        - 警告
+        - 提示
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: fields
+    attributes:
+      label: 适用字段
+      options:
+        - label: 序号
+        - label: 项目编码
+        - label: 项目名称
+        - label: 项目特征
+        - label: 计量单位
+        - label: 工程量
+        - label: 综合单价
+        - label: 合价
+        - label: 工作表或跨行上下文
+
+  - type: textarea
+    id: trigger
+    attributes:
+      label: 应触发样例
+      description: 提供至少一个完全虚构的字段组合、原 Excel 行号和预期说明。
+    validations:
+      required: true
+
+  - type: textarea
+    id: non_trigger
+    attributes:
+      label: 不应触发样例
+      description: 提供至少一个边界或合理业务例外，说明为何不应报告。
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: 作用域与误报控制
+      description: 说明适用行类型、是否按工作表隔离、归一化方式、最小样本数和已知误报风险。
+    validations:
+      required: true
+
+  - type: textarea
+    id: output
+    attributes:
+      label: 建议问题说明与处理建议
+      description: 文案应可操作，并避免“必然错误”“符合标准”或自动审核结论。
+    validations:
+      required: true
+
+  - type: textarea
+    id: references
+    attributes:
+      label: 公开参考来源
+      description: 如确有必要，只提供官方公开链接、标准名称和编号；不要粘贴受版权保护的正文。
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: 提交确认
+      options:
+        - label: 所有样例均为全新构造的虚构数据，不对应真实项目或单位。
+          required: true
+        - label: 该提案输出辅助复核提示，不声称完成认证、正式合规审查或市场价格判断。
+          required: true
+        - label: 我愿意为正常、异常和必要的跨工作表隔离场景补充测试。
+          required: true

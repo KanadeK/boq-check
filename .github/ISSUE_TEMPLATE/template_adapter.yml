@@ -1,0 +1,76 @@
+name: 新模板适配
+description: 建议适配新的清单导出表头或工作表结构
+title: '[Adapter] '
+labels:
+  - template-adapter
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请优先用文字描述结构，或从零制作最小化虚构工作簿。不要上传真实清单，即使已经删除明显名称；隐藏工作表、文档属性、批注和外部链接仍可能泄露信息。
+
+  - type: input
+    id: source
+    attributes:
+      label: 导出来源与版本
+      description: 填写公开的软件或模板名称及版本；若来源不便披露，可说明为自定义 Excel 模板。
+    validations:
+      required: true
+
+  - type: textarea
+    id: sheets
+    attributes:
+      label: 工作表结构
+      description: 说明工作表命名规律、需要选择的工作表、标题区、说明区、小计或合计行特点。
+    validations:
+      required: true
+
+  - type: textarea
+    id: header
+    attributes:
+      label: 表头结构
+      description: 按 Excel 行号描述表头所在位置、合并单元格、多行表头及前 30 行内可用于识别的文字。
+    validations:
+      required: true
+
+  - type: textarea
+    id: aliases
+    attributes:
+      label: 字段与列名对应
+      description: 逐项说明序号、编码、名称、特征、单位、工程量、综合单价和合价对应的原始列名。
+    validations:
+      required: true
+
+  - type: textarea
+    id: row_patterns
+    attributes:
+      label: 行类型与公式特点
+      description: 说明明细、章节、小计、说明、空白行的可观察特征，以及数值列是否使用公式或特殊格式。
+    validations:
+      required: true
+
+  - type: textarea
+    id: current_behavior
+    attributes:
+      label: 当前识别结果
+      description: 说明当前表头行、置信度、自动映射或行分类哪里不正确。
+    validations:
+      required: true
+
+  - type: textarea
+    id: synthetic_file
+    attributes:
+      label: 最小虚构复现文件
+      description: 可拖入从零创建、仅含必要结构和明显虚构值的 `.xlsx`；提交前清除作者、公司、批注、隐藏内容和外部链接。
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: 数据确认
+      options:
+        - label: 描述和附件不包含真实项目、单位、人员、合同、造价或本地绝对路径。
+          required: true
+        - label: 附件如有，已从零制作并检查工作簿属性、隐藏内容、批注和外部链接。
+          required: true
+        - label: 我理解模板适配改善识别能力，不代表模板或清单通过任何标准认证。
+          required: true

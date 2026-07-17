@@ -1,0 +1,101 @@
+name: Bug 报告
+description: 报告可复现的功能、界面、导出或兼容性问题
+title: '[Bug] '
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。请勿上传真实工程、单位、人员、合同或造价数据。若需要工作簿复现，请从零制作最小化的完全虚构文件。安全或隐私漏洞请使用仓库的私密安全报告，不要公开提交。
+
+  - type: input
+    id: version
+    attributes:
+      label: 版本或提交
+      description: 请填写应用显示的版本，或能够复现问题的提交哈希。
+    validations:
+      required: true
+
+  - type: dropdown
+    id: stage
+    attributes:
+      label: 发生阶段
+      options:
+        - 导入与文件校验
+        - 工作表与字段映射
+        - 检查进度与取消
+        - 结果筛选、搜索或详情
+        - XLSX 或 JSON 导出
+        - 页面布局与可访问性
+        - 本地开发、测试或构建
+    validations:
+      required: true
+
+  - type: dropdown
+    id: browser
+    attributes:
+      label: 浏览器
+      options:
+        - Chrome 最新稳定版
+        - Edge 最新稳定版
+        - Firefox 最新稳定版
+        - 其他浏览器或自动化环境
+    validations:
+      required: true
+
+  - type: input
+    id: operating_system
+    attributes:
+      label: 操作系统
+      description: 请填写操作系统名称与主要版本。
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: 复现步骤
+      description: 从干净页面开始，逐步说明所选操作、映射和规则设置。
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期行为
+      description: 说明你期望看到的界面、问题结果或导出内容。
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际行为
+      description: 说明实际结果及稳定复现频率；不要粘贴真实清单内容。
+    validations:
+      required: true
+
+  - type: textarea
+    id: synthetic_reproduction
+    attributes:
+      label: 完全虚构的最小复现
+      description: 可描述表头、行号和合成单元格值，或拖入从零制作且已清除元数据的虚构文件。
+
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: 截图或诊断信息
+      description: 可附不含本地绝对路径、用户名和业务数据的截图。请勿提交控制台中的敏感内容。
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: 提交确认
+      options:
+        - label: 我已搜索现有 Issue，未发现相同问题。
+          required: true
+        - label: 我没有提交任何真实项目、单位、人员、合同或造价数据。
+          required: true
+        - label: 这不是需要私下报告的数据泄露、代码执行或高影响拒绝服务漏洞。
+          required: true

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "projectName": "示例工程——综合楼清单质量检查演示",
+  "fictionalData": true,
+  "sheetName": "综合楼清单",
+  "headerRow": 4,
+  "detailRowCount": 20,
+  "detailExcelRows": [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 23, 24, 25, 26],
+  "structuralRows": { "title": [1, 5, 21], "note": [2, 28], "blank": [3], "subtotal": [27] },
+  "requiredAnomalies": [
+    { "key": "missing-code", "excelRows": [7], "expectedRuleIds": ["BQ003"] },
+    { "key": "missing-unit", "excelRows": [8], "expectedRuleIds": ["BQ002"] },
+    { "key": "missing-description", "excelRows": [9], "expectedRuleIds": ["BQ004"] },
+    { "key": "amount-mismatch", "excelRows": [10], "expectedRuleIds": ["BQ008"] },
+    { "key": "exact-duplicate", "excelRows": [11, 12], "expectedRuleIds": ["BQ010"] },
+    { "key": "same-code-unit-conflict", "excelRows": [10, 13], "expectedRuleIds": ["BQ009"] },
+    { "key": "unit-notation", "excelRows": [14, 15], "expectedRuleIds": ["BQ012"] },
+    { "key": "text-cleanliness", "excelRows": [16], "expectedRuleIds": ["BQ013"] },
+    { "key": "zero-unit-price", "excelRows": [17], "expectedRuleIds": ["BQ007"] },
+    { "key": "negative-quantity", "excelRows": [18], "expectedRuleIds": ["BQ006"] },
+    { "key": "placeholder-description", "excelRows": [19], "expectedRuleIds": ["BQ014"] },
+    { "key": "price-deviation", "excelRows": [22, 23, 24], "expectedRuleIds": ["BQ016"] },
+    { "key": "formula-without-cached-result", "excelRows": [25], "expectedRuleIds": ["BQ015"] }
+  ],
+  "expectedIssueCounts": {
+    "total": 18,
+    "bySeverity": { "error": 5, "warning": 8, "info": 5 },
+    "byRule": {
+      "BQ002": 1,
+      "BQ003": 1,
+      "BQ004": 1,
+      "BQ006": 2,
+      "BQ007": 2,
+      "BQ008": 1,
+      "BQ009": 1,
+      "BQ010": 1,
+      "BQ011": 1,
+      "BQ012": 1,
+      "BQ013": 3,
+      "BQ014": 1,
+      "BQ015": 1,
+      "BQ016": 1
+    }
+  }
+}
