@@ -6,7 +6,7 @@
 
 [![CI](https://github.com/KanadeK/boq-check/actions/workflows/ci.yml/badge.svg)](https://github.com/KanadeK/boq-check/actions/workflows/ci.yml)
 [![Pages](https://github.com/KanadeK/boq-check/actions/workflows/deploy-pages.yml/badge.svg)](https://kanadek.github.io/boq-check/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-0f766e.svg)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 [![Version](https://img.shields.io/badge/version-0.1.0-c66a1b.svg)](CHANGELOG.md)
 
 [在线体验](https://kanadek.github.io/boq-check/) · [检查规则](docs/rules.md) · [隐私说明](docs/privacy.md) · [参与贡献](CONTRIBUTING.md)
@@ -185,7 +185,7 @@ BoQ Check 未宣称、也不代表获得 GB/T 50500-2024 认证，不自动判�
 
 ## License
 
-[MIT License](LICENSE)。第三方依赖分别遵循其自身许可证。
+[MITNC-1.0](LICENSE)。第三方依赖分别遵循其自身许可证。
 
 ---
 

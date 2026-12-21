@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "type": "module",
   "description": "Privacy-first Excel quality checker for Bills of Quantities.",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "engines": {
     "node": ">=22.0.0",
     "npm": ">=10.0.0"
